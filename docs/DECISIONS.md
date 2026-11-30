@@ -16,6 +16,10 @@ actuelle ; `go.mod` déclare `go 1.27.0`, le Dockerfile et la CI suivent.
 - Mode WAL, `synchronous=NORMAL` (durable à chaque point de contrôle, sûr en
   WAL), `busy_timeout=5000`, `foreign_keys=1`, `cache_size` borné à 2 Mio par
   connexion.
+- `temp_store=MEMORY` : l'image `scratch` n'a pas de dossier temporaire ;
+  sans ce réglage, une grosse transaction (validation d'un import de
+  plusieurs centaines de lignes) échouait en « disk I/O error » faute de
+  pouvoir créer un fichier temporaire.
 - Une seule connexion d'écriture (SQLite sérialise de toute façon les
   écritures) avec `_txlock=immediate` : une transaction prend le verrou dès
   `BEGIN`, sans échec tardif. Quatre connexions de lecture au plus, en

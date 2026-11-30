@@ -31,6 +31,8 @@ func TestOpenAppliesPragmasAndMigrations(t *testing.T) {
 		{d.W, "synchronous", "1"}, // NORMAL
 		{d.R, "query_only", "1"},
 		{d.R, "busy_timeout", "5000"},
+		{d.W, "temp_store", "2"}, // MEMORY : aucun fichier temporaire
+		{d.R, "temp_store", "2"},
 	} {
 		var got string
 		if err := c.db.QueryRowContext(ctx, "PRAGMA "+c.pragma).Scan(&got); err != nil {
