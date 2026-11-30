@@ -19,12 +19,15 @@ import (
 const readPoolSize = 4
 
 // pragmas communs à toutes les connexions. cache_size est en Kio quand il
-// est négatif : 2 Mio par connexion au maximum.
+// est négatif : 2 Mio par connexion au maximum. temp_store garde en mémoire
+// les tables et index temporaires (grosse transaction, tri) : l'image
+// scratch n'a pas de dossier temporaire, SQLite y échouait (disk I/O error).
 var pragmas = []string{
 	"busy_timeout(5000)",
 	"foreign_keys(1)",
 	"synchronous(NORMAL)",
 	"cache_size(-2000)",
+	"temp_store(MEMORY)",
 }
 
 // DB sépare l'unique connexion d'écriture (SQLite sérialise de toute façon
